@@ -368,7 +368,10 @@ document.getElementById("profileForm").addEventListener("submit", function(e) {
   };
 
   localStorage.setItem("profile", JSON.stringify(profile));
-  showHome();
+
+alert("Đã lưu thông tin học sinh!");
+
+showHome();
 });
 
 function showHome() {
