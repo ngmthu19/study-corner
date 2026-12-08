@@ -262,7 +262,7 @@ footer {
   <h2>🎉 KẾT QUẢ BÀI LÀM</h2>
   <h3 id="scoreText"></h3>
   <p id="detailScore"></p>
-
+<p id="emailStatus" style="color: #d46b9a; text-align: center; margin-top: 12px;"></p>
   <h3>ĐÁP ÁN VÀ GIẢI THÍCH</h3>
   <div id="review"></div>
 
@@ -501,7 +501,7 @@ const EMAIL_SCRIPT_URL =
 
 
 async function sendStudentResultEmail(record) {
-
+alert("Hàm gửi email đã được chạy!");
   const status = document.getElementById("emailStatus");
 
   if (status) {
