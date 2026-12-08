@@ -487,6 +487,72 @@ function updateTimer() {
     String(min).padStart(2,"0") + ":" +
     String(sec).padStart(2,"0");
 }
+<script>
+
+// ===================================
+// STUDY CORNER - GỬI KẾT QUẢ QUA EMAIL
+// ===================================
+
+const EMAIL_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycby-RZwWFc3hWlI5P4Ul1J7-5Rat3y-LhG6ZEwhPgZaUKsZj9YJ9UqFf-yveYxIBsCo0/exec";
+
+async function sendStudentResultEmail(record) {
+
+  const status = document.getElementById("emailStatus");
+
+  if (status) {
+    status.innerText = "Đang gửi kết quả qua email...";
+  }
+
+  try {
+
+    // Lấy thông tin học sinh đã đăng ký
+    const profile = JSON.parse(
+      localStorage.getItem("profile") || "{}"
+    );
+
+    if (!profile.email) {
+      throw new Error("Không tìm thấy email học sinh");
+    }
+
+    // Chuẩn bị dữ liệu kết quả
+    const emailData = {
+      name: profile.name,
+      className: profile.className,
+      school: profile.school,
+      email: profile.email,
+      subject: record.subject,
+      correct: record.correct,
+      total: record.total,
+      score: Number(record.score),
+      date: record.date
+    };
+
+    // Gửi dữ liệu đến Google Apps Script
+    await fetch(EMAIL_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(emailData)
+    });
+
+    if (status) {
+      status.innerText =
+        "Đã gửi yêu cầu gửi kết quả đến email của bạn ♡";
+    }
+
+  } catch (error) {
+
+    if (status) {
+      status.innerText =
+        "Chưa gửi được email: " + error.message;
+    }
+
+    console.error("Lỗi gửi email:", error);
+  }
+}
 
 // NỘP BÀI VÀ CHẤM ĐIỂM
 function submitQuiz() {
