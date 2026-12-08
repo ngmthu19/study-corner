@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Corner - Góc ôn thi THPT</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff6f9;
+  color: #55404b;
+}
+
+header {
+  background: linear-gradient(120deg,#f5c1d5,#f9dce8);
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  color: #a84f76;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p { color: #85566b; }
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px #eedce4;
+}
+
+h2 { color: #b95f86; }
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 16px;
+  border: 1px solid #edc8d7;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #fffafd;
+}
+
+label { font-weight: bold; font-size: 14px; }
+
+button {
+  border: none;
+  padding: 12px 18px;
+  background: #dc88a9;
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 14px;
+}
+
+button:hover { background: #c96c92; }
+
+.secondary {
+  background: #f6e2eb;
+  color: #99516f;
+}
+
+.hidden { display: none !important; }
+
+.welcome {
+  background: #fff0f5;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.subject {
+  background: #fff0f5;
+  border: 1px solid #f1cfdd;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.subject h3 { color: #b95f86; }
+
+.option {
+  display: block;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #efd4df;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.option:hover { background: #fff0f5; }
+
+.option input {
+  width: auto;
+  margin: 0 10px 0 0;
+}
+
+.progress {
+  height: 8px;
+  background: #f4e1e9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: #d979a0;
+  width: 0%;
+}
+
+#timer {
+  color: #bd507c;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.result-item {
+  background: #fff5f8;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.correct { color: #27875a; }
+.wrong { color: #cf5570; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a6788d;
+}
+
+@media(max-width:600px) {
+  .subjects { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>STUDY CORNER ♡</h1>
+  <p>GÓC ÔN THI THPT QUỐC GIA</p>
+</header>
+
+<div class="container">
+
+<!-- ĐĂNG KÝ -->
+<section id="register" class="card">
+  <h2>♡ ĐĂNG KÝ THÔNG TIN HỌC SINH</h2>
+  <p>Hãy cung cấp thông tin để bắt đầu ôn tập nhé!</p>
+
+  <form id="profileForm">
+    <label>Họ và tên *</label>
+    <input id="name" required placeholder="Nhập họ và tên">
+
+    <label>Lớp *</label>
+    <input id="className" required placeholder="Ví dụ: 12A1">
+
+    <label>Trường THPT *</label>
+    <input id="school" required placeholder="Nhập tên trường">
+
+    <label>Email *</label>
+    <input id="email" type="email" required placeholder="example@gmail.com">
+
+    <button type="submit">HOÀN TẤT ĐĂNG KÝ ♡</button>
+  </form>
+</section>
+
+<!-- TRANG CHỦ -->
+<section id="home" class="hidden">
+
+  <div class="card welcome">
+    <h2 id="greeting">Xin chào!</h2>
+    <p id="studentInfo"></p>
+    <button class="secondary" onclick="editProfile()">
+      Chỉnh sửa thông tin
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>CHỌN MÔN HỌC</h2>
+    <p>Hãy chọn môn học bạn muốn ôn tập hôm nay.</p>
+
+    <div class="subjects">
+      <div class="subject">
+        <h3>📐 TOÁN HỌC</h3>
+        <p>Luyện tập kiến thức và trắc nghiệm.</p>
+        <button onclick="startQuiz('toan')">Bắt đầu</button>
+      </div>
+
+      <div class="subject">
+        <h3>📖 NGỮ VĂN</h3>
+        <p>Ôn tập kiến thức văn học.</p>
+        <button onclick="startQuiz('van')">Bắt đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 THỐNG KÊ HỌC TẬP</h2>
+    <p id="totalTests">Số bài đã làm: 0</p>
+    <p id="average">Điểm trung bình: 0</p>
+    <p id="bestScore">Điểm cao nhất: 0</p>
+    <button onclick="showHistory()">Xem lịch sử làm bài</button>
+  </div>
+</section>
+
+<!-- LÀM BÀI -->
+<section id="quiz" class="card hidden">
+  <h2 id="quizTitle"></h2>
+
+  <p>Thời gian còn lại: <span id="timer">15:00</span></p>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <p id="questionNumber"></p>
+  <h3 id="questionText"></h3>
+
+  <div id="answers"></div>
+
+  <button onclick="previousQuestion()" class="secondary">
+    Câu trước
+  </button>
+
+  <button onclick="nextQuestion()">
+    Câu tiếp theo
+  </button>
+
+  <button onclick="submitQuiz()">
+    NỘP BÀI
+  </button>
+</section>
+
+<!-- KẾT QUẢ -->
+<section id="results" class="card hidden">
+  <h2>🎉 KẾT QUẢ BÀI LÀM</h2>
+  <h3 id="scoreText"></h3>
+  <p id="detailScore"></p>
+
+  <h3>ĐÁP ÁN VÀ GIẢI THÍCH</h3>
+  <div id="review"></div>
+
+  <button onclick="backHome()">Về trang chủ</button>
+</section>
+
+<!-- LỊCH SỬ -->
+<section id="history" class="card hidden">
+  <h2>📚 LỊCH SỬ LÀM BÀI</h2>
+  <div id="historyList"></div>
+  <button onclick="backHome()">Quay lại</button>
+</section>
+
+</div>
+
+<footer>
+  STUDY CORNER ♡ | Cùng nhau chinh phục kỳ thi THPT!
+</footer>
+
+<script>
+
+// NGÂN HÀNG CÂU HỎI
+const questions = {
+  toan: [
+    {
+      q: "Đạo hàm của hàm số y = x² là:",
+      a: ["x", "2x", "x²", "2"],
+      c: 1,
+      e: "Áp dụng công thức (xⁿ)' = nxⁿ⁻¹, ta có (x²)' = 2x."
+    },
+    {
+      q: "Nguyên hàm của hàm số f(x) = 2x là:",
+      a: ["x² + C", "2x² + C", "x + C", "2 + C"],
+      c: 0,
+      e: "Vì (x²)' = 2x nên nguyên hàm là x² + C."
+    },
+    {
+      q: "Giá trị của log₂8 bằng:",
+      a: ["2", "3", "4", "8"],
+      c: 1,
+      e: "Ta có 2³ = 8 nên log₂8 = 3."
+    },
+    {
+      q: "Thể tích khối lập phương cạnh a là:",
+      a: ["a²", "2a³", "a³", "3a²"],
+      c: 2,
+      e: "Thể tích khối lập phương bằng cạnh mũ 3."
+    }
+  ],
+
+  van: [
+    {
+      q: "Ai là tác giả của truyện ngắn Vợ nhặt?",
+      a: ["Nam Cao", "Kim Lân", "Tô Hoài", "Ngô Tất Tố"],
+      c: 1,
+      e: "Vợ nhặt là truyện ngắn nổi tiếng của nhà văn Kim Lân."
+    },
+    {
+      q: "Tác phẩm Vợ nhặt thuộc thể loại nào?",
+      a: ["Thơ", "Truyện ngắn", "Kịch", "Tùy bút"],
+      c: 1,
+      e: "Vợ nhặt là một truyện ngắn."
+    },
+    {
+      q: "Tác giả của Truyện Kiều là ai?",
+      a: ["Nguyễn Du", "Nguyễn Trãi", "Hồ Xuân Hương", "Nguyễn Đình Chiểu"],
+      c: 0,
+      e: "Truyện Kiều là kiệt tác của đại thi hào Nguyễn Du."
+    },
+    {
+      q: "Tác phẩm Tây Tiến do ai sáng tác?",
+      a: ["Tố Hữu", "Chế Lan Viên", "Quang Dũng", "Xuân Diệu"],
+      c: 2,
+      e: "Tây Tiến là bài thơ nổi tiếng của nhà thơ Quang Dũng."
+    }
+  ]
+};
+
+// QUẢN LÝ THÔNG TIN
+let profile = JSON.parse(localStorage.getItem("profile")) || null;
+let history = JSON.parse(localStorage.getItem("history")) || [];
+
+const sections = [
+  "register", "home", "quiz", "results", "history"
+];
+
+function showSection(id) {
+  sections.forEach(s =>
+    document.getElementById(s).classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// ĐĂNG KÝ
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  profile = {
+    name: document.getElementById("name").value.trim(),
+    className: document.getElementById("className").value.trim(),
+    school: document.getElementById("school").value.trim(),
+    email: document.getElementById("email").value.trim()
+  };
+
+  localStorage.setItem("profile", JSON.stringify(profile));
+  showHome();
+});
+
+function showHome() {
+  if (!profile) return showSection("register");
+
+  document.getElementById("greeting").innerText =
+    "Xin chào, " + profile.name + " ♡";
+
+  document.getElementById("studentInfo").innerText =
+    profile.className + " | " + profile.school +
+    " | " + profile.email;
+
+  updateStats();
+  showSection("home");
+}
+
+function editProfile() {
+  document.getElementById("name").value = profile.name;
+  document.getElementById("className").value = profile.className;
+  document.getElementById("school").value = profile.school;
+  document.getElementById("email").value = profile.email;
+  showSection("register");
+}
+
+// QUẢN LÝ BÀI THI
+let currentSubject = "";
+let currentQuestion = 0;
+let selectedAnswers = [];
+let submitted = false;
+let timeLeft = 900;
+let timerInterval;
+
+function startQuiz(subject) {
+  currentSubject = subject;
+  currentQuestion = 0;
+  selectedAnswers = Array(questions[subject].length).fill(null);
+  submitted = false;
+  timeLeft = 900;
+
+  document.getElementById("quizTitle").innerText =
+    subject === "toan" ? "ÔN TẬP MÔN TOÁN" : "ÔN TẬP NGỮ VĂN";
+
+  showSection("quiz");
+  renderQuestion();
+  updateTimer();
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+
+    if (timeLeft <= 0) {
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function renderQuestion() {
+  const list = questions[currentSubject];
+  const q = list[currentQuestion];
+
+  document.getElementById("questionNumber").innerText =
+    "Câu " + (currentQuestion + 1) + "/" + list.length;
+
+  document.getElementById("questionText").innerText = q.q;
+
+  document.getElementById("progressBar").style.width =
+    ((currentQuestion + 1) / list.length * 100) + "%";
+
+  document.getElementById("answers").innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const label = document.createElement("label");
+    label.className = "option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = i;
+    radio.checked = selectedAnswers[currentQuestion] === i;
+
+    radio.addEventListener("change", () => {
+      selectedAnswers[currentQuestion] = i;
+    });
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(
+      String.fromCharCode(65+i) + ". " + answer
+    ));
+
+    document.getElementById("answers").appendChild(label);
+  });
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions[currentSubject].length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    alert("Đây là câu cuối cùng! Bạn có thể nộp bài.");
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function updateTimer() {
+  let min = Math.floor(timeLeft / 60);
+  let sec = timeLeft % 60;
+
+  document.getElementById("timer").innerText =
+    String(min).padStart(2,"0") + ":" +
+    String(sec).padStart(2,"0");
+}
+
+// NỘP BÀI VÀ CHẤM ĐIỂM
+function submitQuiz() {
+  if (submitted) return;
+
+  let unanswered = selectedAnswers.filter(a => a === null).length;
+
+  if (unanswered > 0 && timeLeft > 0) {
+    if (!confirm("Bạn còn " + unanswered +
+      " câu chưa trả lời. Bạn vẫn muốn nộp bài?")) return;
+  }
+
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const list = questions[currentSubject];
+
+  let correct = 0;
+
+  list.forEach((q,i) => {
+    if (selectedAnswers[i] === q.c) correct++;
+  });
+
+  let score = correct / list.length * 10;
+
+  const record = {
+    name: profile.name,
+    subject: currentSubject === "toan" ? "Toán" : "Ngữ văn",
+    correct: correct,
+    total: list.length,
+    score: score,
+    date: new Date().toLocaleString("vi-VN")
+  };
+
+  history.unshift(record);
+  localStorage.setItem("history", JSON.stringify(history));
+
+  document.getElementById("scoreText").innerText =
+    "Điểm của bạn: " + score.toFixed(2) + "/10";
+
+  document.getElementById("detailScore").innerText =
+    "Bạn trả lời đúng " + correct + "/" + list.length +
+    " câu. Chưa trả lời hoặc trả lời sai: " +
+    (list.length - correct) + " câu.";
+
+  showReview();
+  showSection("results");
+}
+
+// HIỂN THỊ ĐÁP ÁN
+function showReview() {
+  const list = questions[currentSubject];
+  const review = document.getElementById("review");
+  review.innerHTML = "";
+
+  list.forEach((q,i) => {
+    let isCorrect = selectedAnswers[i] === q.c;
+
+    let div = document.createElement("div");
+    div.className = "result-item";
+
+    let title = document.createElement("strong");
+    title.innerText = "Câu " + (i+1) + ": " + q.q;
+
+    let status = document.createElement("p");
+    status.className = isCorrect ? "correct" : "wrong";
+    status.innerText = isCorrect
+      ? "✓ Bạn đã trả lời đúng"
+      : "✗ Bạn trả lời sai hoặc chưa chọn đáp án";
+
+    let answer = document.createElement("p");
+    answer.innerText = "Đáp án đúng: " +
+      String.fromCharCode(65+q.c) + ". " + q.a[q.c];
+
+    let explanation = document.createElement("p");
+    explanation.innerText = "Giải thích: " + q.e;
+
+    div.append(title,status,answer,explanation);
+    review.appendChild(div);
+  });
+}
+
+// THỐNG KÊ
+function updateStats() {
+  const total = history.length;
+
+  const avg = total
+    ? history.reduce((sum,r) => sum + r.score,0) / total
+    : 0;
+
+  const best = total
+    ? Math.max(...history.map(r => r.score))
+    : 0;
+
+  document.getElementById("totalTests").innerText =
+    "Số bài đã làm: " + total;
+
+  document.getElementById("average").innerText =
+    "Điểm trung bình: " + avg.toFixed(2);
+
+  document.getElementById("bestScore").innerText =
+    "Điểm cao nhất: " + best.toFixed(2);
+}
+
+// LỊCH SỬ
+function showHistory() {
+  const list = document.getElementById("historyList");
+  list.innerHTML = "";
+
+  if (history.length === 0) {
+    list.innerText = "Bạn chưa có bài kiểm tra nào.";
+  }
+
+  history.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "result-item";
+
+    const info = document.createElement("p");
+    info.innerText = r.subject + " | " + r.date;
+
+    const score = document.createElement("strong");
+    score.innerText = "Điểm: " + r.score.toFixed(2) +
+      " (" + r.correct + "/" + r.total + " câu đúng)";
+
+    div.append(info,score);
+    list.appendChild(div);
+  });
+
+  showSection("history");
+}
+
+function backHome() {
+  updateStats();
+  showHome();
+}
+
+// KHỞI ĐỘNG WEBSITE
+if (profile) {
+  showHome();
+} else {
+  showSection("register");
+}
+
+</script>
+</body>
+</html>
